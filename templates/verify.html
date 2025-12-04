@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Badge Verification - ARSH</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="verification-page">
+            {% if valid %}
+            <div class="verification-success">
+                <div class="check-icon">
+                    <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#7bc148" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M9 12l2 2 4-4"/>
+                    </svg>
+                </div>
+                <h1>✓ Badge Verified</h1>
+                <p class="verification-message">This is an authentic ARSH Reviewer Badge of Honor</p>
+
+                <div class="verified-info">
+                    <div class="info-card">
+                        <h3>{{ reviewer.name }}</h3>
+                        <p class="satellite-badge">{{ reviewer.satellite }} Region Reviewer</p>
+                        <p class="verification-detail">Awarded: November 2024</p>
+                        <p class="verification-detail">Organization: APHRC</p>
+                    </div>
+
+                    <div class="about-badge">
+                        <h4>About This Badge</h4>
+                        <p>The ARSH Reviewer Badge of Honor is awarded in recognition of valuable contributions as a reviewer, ensuring a fair, rigorous, and high-quality selection process for the ARSH {{ reviewer.satellite }} cohort. Badge holders have demonstrated exceptional commitment to supporting quality research and advancing African research excellence across the continent.</p>
+                    </div>
+
+                    <div class="action-buttons">
+                        <a href="/" class="btn btn-primary">View All Reviewers</a>
+                        <a href="/badge/{{ reviewer.id }}" class="btn btn-secondary">View Full Badge</a>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="verification-failed">
+                <div class="error-icon">
+                    <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#e74c3c" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="15" y1="9" x2="9" y2="15"/>
+                        <line x1="9" y1="9" x2="15" y2="15"/>
+                    </svg>
+                </div>
+                <h1>Badge Not Found</h1>
+                <p class="verification-message">This badge could not be verified. The badge ID may be invalid or the badge may have been revoked.</p>
+
+                <div class="action-buttons">
+                    <a href="/" class="btn btn-primary">Return to Home</a>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <footer class="footer">
+            <p>&copy; 2025 Afrique Research Support Hub (ARSH). All rights reserved.</p>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ reviewer.name }} - ARSH Badge of Honor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <meta property="og:title" content="{{ reviewer.name }} - ARSH Reviewer Badge of Honor">
+    <meta property="og:description" content="Recognized for contribution to advancing African research excellence">
+    <meta property="og:image" content="{{ request.url_root }}static/og-image.png">
+    
+    <style>
+        @media print {
+            @page {
+                size: A4;
+                margin: 0;
+            }
+            
+            body {
+                background: white !important;
+                margin: 0;
+                padding: 0;
+            }
+            
+            .back-button,
+            .actions-panel,
+            .footer {
+                display: none !important;
+            }
+            
+            .container {
+                max-width: 100%;
+                padding: 20mm;
+            }
+            
+            .badge-container {
+                display: block;
+                page-break-inside: avoid;
+            }
+            
+            .badge-card {
+                box-shadow: none !important;
+                border: 4px solid #7bc148 !important;
+                page-break-inside: avoid;
+                max-width: 100%;
+                margin: 0 auto;
+                background: white !important;
+            }
+            
+            .badge-card::before {
+                display: none;
+            }
+            
+            /* Ensure logo displays in print */
+            .aphrc-logo {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            
+            /* Ensure all colors print */
+            * {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            
+            /* Make sure QR code prints */
+            .qr-code {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="back-button">
+            <a href="/">&larr; Back to Search</a>
+        </div>
+
+        <div class="badge-container">
+            <div class="badge-card" id="badgeCard">
+                <div class="badge-header" style="background: linear-gradient(135deg, #c8e6c9 0%, #a5d6a7 100%); padding: 30px; border-radius: 16px; margin: -50px -50px 20px -50px; display: flex; justify-content: center; align-items: center;">
+                    <!-- APHRC Logo -->
+                    <div class="aphrc-logo" style="text-align: center;">
+                        <img src="https://aphrc.org/new2025/wp-content/smush-webp/2021/10/APHRC-primary-logo-large-2-2-3.png.webp" 
+                             alt="APHRC Logo" 
+                             style="max-width: 200px; height: auto; margin: 0 auto; display: block;"
+                             onerror="this.style.display='none'">
+                    </div>
+                </div>
+                <div class="badge-logo" style="margin: 30px 0 20px 0;">
+                    <svg viewBox="0 0 100 100" width="80" height="80">
+                        <circle cx="50" cy="50" r="48" fill="none" stroke="#7bc148" stroke-width="4"/>
+                        <!-- Trophy Cup -->
+                        <path d="M35 40 L38 58 L62 58 L65 40 Z" fill="#7bc148"/>
+                        <!-- Left Handle -->
+                        <path d="M35 45 Q30 45 30 40 Q30 35 35 35" stroke="#7bc148" stroke-width="3" fill="none"/>
+                        <!-- Right Handle -->
+                        <path d="M65 45 Q70 45 70 40 Q70 35 65 35" stroke="#7bc148" stroke-width="3" fill="none"/>
+                        <!-- Stem -->
+                        <rect x="47" y="58" width="6" height="8" fill="#7bc148"/>
+                        <!-- Base -->
+                        <rect x="38" y="66" width="24" height="4" fill="#7bc148"/>
+                        <!-- Star on cup -->
+                        <polygon points="50,44 52,50 58,50 53,54 55,60 50,56 45,60 47,54 42,50 48,50" fill="white"/>
+                    </svg>
+                </div>
+
+                <h1 class="badge-title">Badge of Honor</h1>
+                <h2 class="badge-org">Afrique Research Support Hub (ARSH)</h2>
+                <p class="badge-description">In recognition of your valuable contribution as a reviewer, ensuring a fair, rigorous, and high-quality selection process for the ARSH {{ reviewer.satellite }} cohort.</p>
+
+                <div class="reviewer-info">
+                    <h3>{{ reviewer.name }}</h3>
+                    <p class="satellite-tag">{{ reviewer.satellite }} Region Reviewer</p>
+                    <p class="awarded-date">Awarded: November 2024</p>
+                </div>
+
+                <div class="qr-section">
+                    <img src="{{ qr_code }}" alt="QR Code" class="qr-code" id="qrCodeImage">
+                    <p class="qr-label">Scan to Verify</p>
+                </div>
+            </div>
+
+            <div class="actions-panel">
+                <h3>Share Your Badge</h3>
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="downloadBadge()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                        </svg>
+                        Download Badge (Print/Save as PDF)
+                    </button>
+                    <button class="btn btn-secondary" onclick="copyLink()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                        </svg>
+                        Copy Link
+                    </button>
+                </div>
+
+                <div class="social-share">
+                    <h4>Share on Social Media</h4>
+                    <div class="social-buttons">
+                        <button class="social-btn linkedin" onclick="shareLinkedIn()">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                            LinkedIn
+                        </button>
+                        <button class="social-btn twitter" onclick="shareTwitter()">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                            </svg>
+                            Twitter
+                        </button>
+                        <button class="social-btn facebook" onclick="shareFacebook()">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                            Facebook
+                        </button>
+                    </div>
+                </div>
+
+                <div class="email-signature">
+                    <h4>Email Signature HTML</h4>
+                    <p class="small-text">Copy and paste this into your email signature settings:</p>
+                    <textarea id="emailSignature" readonly>
+<div style="margin-top: 20px; padding: 15px; border: 2px solid #7bc148; border-radius: 8px; max-width: 400px;">
+    <div style="text-align: center;">
+        <strong style="color: #7bc148; font-size: 16px;">ARSH Reviewer Badge of Honor</strong><br>
+        <span style="font-size: 14px;">{{ reviewer.name }}</span><br>
+        <span style="font-size: 12px; color: #666;">{{ reviewer.satellite }} Region Reviewer</span><br>
+        <a href="{{ verification_url }}" style="color: #7bc148; text-decoration: none; font-size: 12px;">Verify Badge</a>
+    </div>
+</div>
+                    </textarea>
+                    <button class="btn btn-small btn-secondary" onclick="copyEmailSignature()">Copy HTML</button>
+                </div>
+
+                <div class="verification-info">
+                    <h4>Verification URL</h4>
+                    <div class="url-box">
+                        <code id="verificationUrl">{{ verification_url }}</code>
+                    </div>
+                    <p class="small-text">Anyone can scan the QR code or visit this URL to verify the authenticity of this badge.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const badgeUrl = window.location.href;
+        const verificationUrl = "{{ verification_url }}";
+        const reviewerName = "{{ reviewer.name }}";
+
+        function downloadBadge() {
+            // Use browser's built-in print functionality which allows "Save as PDF"
+            // This preserves all colors, images, and styling
+            window.print();
+        }
+
+        function copyLink() {
+            navigator.clipboard.writeText(badgeUrl).then(() => {
+                alert('Badge link copied to clipboard!');
+            }).catch(() => {
+                // Fallback for older browsers
+                const input = document.createElement('input');
+                input.value = badgeUrl;
+                document.body.appendChild(input);
+                input.select();
+                document.execCommand('copy');
+                document.body.removeChild(input);
+                alert('Badge link copied to clipboard!');
+            });
+        }
+
+        function shareLinkedIn() {
+            const url = encodeURIComponent(badgeUrl);
+            const text = encodeURIComponent(`I'm honored to be recognized as an ARSH Reviewer for the {{ reviewer.satellite }} cohort! Check out my Badge of Honor for ensuring a fair, rigorous, and high-quality selection process.`);
+            window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${url}`, '_blank');
+        }
+
+        function shareTwitter() {
+            const url = encodeURIComponent(badgeUrl);
+            const text = encodeURIComponent(`I'm honored to be recognized as an ARSH Reviewer for the {{ reviewer.satellite }} cohort! 🏆\n\nThank you for this Badge of Honor recognizing my contribution to ensuring a rigorous and high-quality selection process for advancing African research excellence.\n\n#ARSH #AfricanResearch #ResearchExcellence`);
+            window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`, '_blank');
+        }
+
+        function shareFacebook() {
+            const url = encodeURIComponent(badgeUrl);
+            window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, '_blank');
+        }
+
+        function copyEmailSignature() {
+            const textarea = document.getElementById('emailSignature');
+            textarea.select();
+            textarea.setSelectionRange(0, 99999); // For mobile devices
+            
+            try {
+                document.execCommand('copy');
+                alert('Email signature HTML copied to clipboard!');
+            } catch (err) {
+                alert('Failed to copy. Please select and copy manually.');
+            }
+        }
+
+        // Ensure images are loaded before printing
+        window.onbeforeprint = function() {
+            document.body.classList.add('printing');
+        };
+
+        window.onafterprint = function() {
+            document.body.classList.remove('printing');
+        };
+    </script>
+</body>
+</html>

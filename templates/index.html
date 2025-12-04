@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARSH Reviewer Badge of Honor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo-section">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 100 100" width="60" height="60">
+                        <circle cx="50" cy="50" r="48" fill="none" stroke="#7bc148" stroke-width="4"/>
+                        <!-- Trophy Cup -->
+                        <path d="M35 40 L38 58 L62 58 L65 40 Z" fill="#7bc148"/>
+                        <!-- Left Handle -->
+                        <path d="M35 45 Q30 45 30 40 Q30 35 35 35" stroke="#7bc148" stroke-width="3" fill="none"/>
+                        <!-- Right Handle -->
+                        <path d="M65 45 Q70 45 70 40 Q70 35 65 35" stroke="#7bc148" stroke-width="3" fill="none"/>
+                        <!-- Stem -->
+                        <rect x="47" y="58" width="6" height="8" fill="#7bc148"/>
+                        <!-- Base -->
+                        <rect x="38" y="66" width="24" height="4" fill="#7bc148"/>
+                        <!-- Star on cup -->
+                        <polygon points="50,44 52,50 58,50 53,54 55,60 50,56 45,60 47,54 42,50 48,50" fill="white"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1>ARSH Reviewer Badge of Honor</h1>
+                    <p class="subtitle">Recognizing Excellence in Research Review</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="content">
+            <section class="search-section">
+                <h2>Find Your Badge</h2>
+                <p class="description">Search for your name to view and download your reviewer badge of honor, awarded in recognition of your valuable contribution to ensuring a fair, rigorous, and high-quality selection process.</p>
+
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search by name or email..." />
+                    <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20">
+                        <path fill="#7bc148" d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                    </svg>
+                </div>
+
+                <div class="filter-section">
+                    <label>Filter by Region:</label>
+                    <select id="satelliteFilter">
+                        <option value="">All Regions</option>
+                        <option value="East African">East African</option>
+                        <option value="Southern African">Southern African</option>
+                        <option value="West & Central Africa">West & Central Africa</option>
+                    </select>
+                </div>
+            </section>
+
+            <section class="results-section" id="resultsSection">
+                <div id="resultsCount" class="results-count"></div>
+                <div id="reviewerList" class="reviewer-grid"></div>
+            </section>
+
+            <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+                <div class="spinner"></div>
+                <p>Loading reviewers...</p>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>&copy; 2025 Afrique Research Support Hub (ARSH). All rights reserved.</p>
+            <p>Recognizing valuable contributions to ensuring fair, rigorous, and high-quality research selection processes.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
