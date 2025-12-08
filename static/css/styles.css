@@ -39,28 +39,27 @@ body {
     margin-bottom: 40px;
 }
 
-.logo-icon img,
-.logo-section img {
-    max-height: 70px;
-    width: auto;
-    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.15));
-}
+
+
+
 
 .logo-icon {
     flex-shrink: 0;
 }
 
 .header h1 {
-    color: var(--primary-color);
-    font-size: 2.5rem;
+    color: #ffffff !important;
+    font-size: 2.4rem;
     font-weight: 700;
-    margin-bottom: 5px;
+    margin-bottom: 4px;
 }
 
 .subtitle {
-    color: var(--text-light);
-    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.85) !important;
+    font-size: 1.15rem;
+    font-weight: 400;
 }
+
 
 .search-section {
     background: var(--white);
@@ -569,15 +568,17 @@ body {
     margin: 0 auto 20px;
 }
 .badge-header {
-    background: linear-gradient(135deg, #c8e6c9 0%, #a5d6a7 100%);
+    background: #7bc148;
     padding: 30px;
     border-radius: 16px;
     display: flex;
+    gap: 10%;
     justify-content: center;
     align-items: center;
     margin: -50px -50px 20px -50px;
     box-shadow: 0 2px 8px rgba(123, 193, 72, 0.1);
 }
+
 
 @keyframes spin {
     0% { transform: rotate(0deg); }
@@ -692,9 +693,13 @@ body {
     }
 
     .logo-section {
-        flex-direction: column;
-        text-align: center;
-    }
+    flex-direction: column;
+    text-align: center;
+    padding: 25px;
+    gap: 15px;
+}
+
+
 
     .badge-card {
         padding: 30px 20px;
@@ -712,3 +717,20 @@ body {
         grid-template-columns: 1fr;
     }
 }
+.wellcome-logo svg {
+    width: 130px !important;      /* reduce size */
+    height: auto !important;
+}
+.logo-icon,
+.wellcome-logo {
+    padding: 12px 18px;
+    border-radius: 14px;
+
+    /* glass effect */
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(6px);
+
+    /* improve sharpness */
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
