@@ -39,10 +39,11 @@ body {
     margin-bottom: 40px;
 }
 
-.logo-section {
-    display: flex;
-    align-items: center;
-    gap: 20px;
+.logo-icon img,
+.logo-section img {
+    max-height: 70px;
+    width: auto;
+    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.15));
 }
 
 .logo-icon {
